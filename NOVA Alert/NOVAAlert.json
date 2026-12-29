@@ -1,0 +1,200 @@
+{
+  "widgetName": {
+    "type": "hidden",
+    "value": "🌌 NOVA Alert — Constellation Alert"
+  },
+
+  "alertDuration": {
+    "type": "slider",
+    "label": "Durée d'affichage de la carte (sec)",
+    "value": 8,
+    "min": 3,
+    "max": 20,
+    "step": 1,
+    "group": "🎬 Timing"
+  },
+  "queueMax": {
+    "type": "number",
+    "label": "File d'attente max (sécurité anti-spam)",
+    "value": 20,
+    "min": 1,
+    "max": 50,
+    "step": 1,
+    "group": "🎬 Timing"
+  },
+  "shakeEnabled": {
+    "type": "checkbox",
+    "label": "Secouer l'écran sur les événements à fort impact (raid, don, bits, cadeau)",
+    "value": true,
+    "group": "🎬 Timing"
+  },
+
+  "particleIntensity": {
+    "type": "slider",
+    "label": "Quantité de particules (%)",
+    "value": 100,
+    "min": 25,
+    "max": 300,
+    "step": 25,
+    "group": "🎨 Style"
+  },
+  "glowIntensity": {
+    "type": "slider",
+    "label": "Intensité du glow / des pulsations (%)",
+    "value": 100,
+    "min": 50,
+    "max": 250,
+    "step": 10,
+    "group": "🎨 Style"
+  },
+  "dimEnabled": {
+    "type": "checkbox",
+    "label": "Assombrir légèrement l'écran pendant l'alerte",
+    "value": true,
+    "group": "🎨 Style"
+  },
+  "dimOpacity": {
+    "type": "slider",
+    "label": "Intensité de l'assombrissement (%)",
+    "value": 35,
+    "min": 0,
+    "max": 80,
+    "step": 5,
+    "group": "🎨 Style"
+  },
+  "cardBgColor": {
+    "type": "colorpicker",
+    "label": "Couleur du fond derrière le libellé",
+    "value": "#1c1108",
+    "group": "🎨 Style"
+  },
+  "cardBgOpacity": {
+    "type": "slider",
+    "label": "Opacité du fond derrière le libellé (%)",
+    "value": 85,
+    "min": 0,
+    "max": 100,
+    "step": 5,
+    "group": "🎨 Style"
+  },
+  "textColor": {
+    "type": "colorpicker",
+    "label": "Couleur du texte",
+    "value": "#fdeee0",
+    "group": "🎨 Style"
+  },
+  "fontName": {
+    "type": "googleFont",
+    "label": "Police",
+    "value": "Space Grotesk",
+    "group": "🎨 Style"
+  },
+  "alertColorMode": {
+    "type": "dropdown",
+    "label": "Couleur des alertes",
+    "value": "auto",
+    "options": { "auto": "Automatique (par type d'événement)", "mono": "Couleur unique" },
+    "group": "🎨 Style"
+  },
+  "alertMonoColor": {
+    "type": "colorpicker",
+    "label": "Couleur unique (si activée ci-dessus)",
+    "value": "#ffb877",
+    "group": "🎨 Style"
+  },
+  "centerScale": {
+    "type": "slider",
+    "label": "Taille du centre — image + texte + infos (%)",
+    "value": 100,
+    "min": 60,
+    "max": 200,
+    "step": 5,
+    "group": "🎨 Style"
+  },
+
+  "enable_follow": {
+    "type": "checkbox",
+    "label": "Follow",
+    "value": true,
+    "group": "🔔 Événements activés"
+  },
+  "enable_sub": {
+    "type": "checkbox",
+    "label": "Abonnement / Réabonnement / Cadeau",
+    "value": true,
+    "group": "🔔 Événements activés"
+  },
+  "enable_bits": {
+    "type": "checkbox",
+    "label": "Bits (cheer)",
+    "value": true,
+    "group": "🔔 Événements activés"
+  },
+  "enable_don": {
+    "type": "checkbox",
+    "label": "Don (tip)",
+    "value": true,
+    "group": "🔔 Événements activés"
+  },
+  "enable_raid": {
+    "type": "checkbox",
+    "label": "Raid",
+    "value": true,
+    "group": "🔔 Événements activés"
+  },
+  "enable_host": {
+    "type": "checkbox",
+    "label": "Host",
+    "value": true,
+    "group": "🔔 Événements activés"
+  },
+
+  "label_follow": {
+    "type": "text",
+    "label": "Texte affiché — Follow",
+    "value": "NOUVEAU FOLLOW",
+    "group": "📝 Textes des événements"
+  },
+  "label_sub": {
+    "type": "text",
+    "label": "Texte affiché — Abonnement",
+    "value": "NOUVEL ABONNÉ",
+    "group": "📝 Textes des événements"
+  },
+  "label_resub": {
+    "type": "text",
+    "label": "Texte affiché — Réabonnement",
+    "value": "RÉABONNEMENT",
+    "group": "📝 Textes des événements"
+  },
+  "label_gift": {
+    "type": "text",
+    "label": "Texte affiché — Abonnement offert",
+    "value": "ABONNEMENT OFFERT",
+    "group": "📝 Textes des événements"
+  },
+  "label_bits": {
+    "type": "text",
+    "label": "Texte affiché — Bits",
+    "value": "BITS REÇUS",
+    "group": "📝 Textes des événements"
+  },
+  "label_don": {
+    "type": "text",
+    "label": "Texte affiché — Don",
+    "value": "NOUVEAU DON",
+    "group": "📝 Textes des événements"
+  },
+  "label_raid": {
+    "type": "text",
+    "label": "Texte affiché — Raid",
+    "value": "RAID",
+    "group": "📝 Textes des événements"
+  },
+  "label_host": {
+    "type": "text",
+    "label": "Texte affiché — Host",
+    "value": "HOST",
+    "group": "📝 Textes des événements"
+  }
+}

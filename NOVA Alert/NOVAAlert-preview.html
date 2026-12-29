@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<!--
+  Outil de DEV uniquement — ne fait PAS partie du widget StreamElements.
+  Ouvre ce fichier directement dans un navigateur pour prévisualiser toutes
+  les alertes sans passer par le dashboard StreamElements ni par un vrai
+  event Twitch. Simule le vrai contrat d'événement onEventReceived de SE.
+  Ne pas coller ce fichier dans SE : seuls NOVAAlert.html/css/js/json y vont.
+-->
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<title>NOVA Alert — Preview locale</title>
+<style>
+  html, body {
+    margin: 0; height: 100vh; display: flex; align-items: center; justify-content: center;
+    font-family: sans-serif;
+    background:
+      radial-gradient(circle at 20% 25%, rgba(120,90,255,.18), transparent 45%),
+      radial-gradient(circle at 80% 75%, rgba(90,160,255,.15), transparent 45%),
+      #0a0a10;
+  }
+  #dev-panel {
+    position: fixed; top: 12px; left: 12px; z-index: 999;
+    background: rgba(10,10,20,0.85); border: 1px solid #333; border-radius: 8px;
+    padding: 10px; display: flex; flex-direction: column; gap: 6px; width: 240px;
+  }
+  #dev-panel button {
+    background: #1a2340; color: #d7e2ff; border: 1px solid #3d4d80; border-radius: 5px;
+    padding: 7px 10px; cursor: pointer; font-size: 12px; text-align: left;
+  }
+  #dev-panel button:hover { background: #2a3660; }
+  #dev-panel .hint { color: #8899bb; font-size: 11px; line-height: 1.4; margin-top: 4px; }
+  /* #alert-root et NOVAAlert.css forcent html,body en transparent (cascade
+     après ce <style>) — le fond simulé du "jeu derrière" doit donc vivre
+     sur #stage-frame lui-même, pas sur body, sinon il redevient transparent
+     et rend blanc/gris en captures (les décorations pâles y deviennent
+     invisibles). */
+  #stage-frame {
+    width: 960px; height: 540px;
+    border: 2px dashed #445;
+    position: relative;
+    overflow: hidden;
+    background:
+      radial-gradient(circle at 30% 70%, rgba(90,60,140,.25), transparent 50%),
+      radial-gradient(circle at 75% 25%, rgba(50,90,150,.22), transparent 50%),
+      #0a0a10;
+  }
+</style>
+<link rel="stylesheet" href="NOVAAlert.css">
+</head>
+<body>
+
+<div id="dev-panel">
+  <button onclick="testAlert('follower-latest', { name: 'Astra_Vega' })">✨ Follow</button>
+  <button onclick="testAlert('subscriber-latest', { name: 'NightRaven_', amount: 1 })">💜 Sub</button>
+  <button onclick="testAlert('subscriber-latest', { name: 'VIP_Comet', amount: 6 })">💜 Réabonnement (6 mois)</button>
+  <button onclick="testAlert('subscriber-latest', { name: 'CryptoMike42', gifted: true, amount: 5 })">🎁 Sub cadeau x5</button>
+  <button onclick="testAlert('cheer-latest', { name: 'BitsFan', amount: 500 })">🟢 Bits</button>
+  <button onclick="testAlert('tip-latest', { name: 'GenerousViewer', amount: 12.50 })">🟡 Don</button>
+  <button onclick="testAlert('raid-latest', { name: 'AutreStreamer', amount: 42 })">🔴 Raid</button>
+  <button onclick="testAlert('host-latest', { name: 'AutreStreamer2' })">🟠 Host</button>
+  <button onclick="testSpam()">⚡ Rafale (teste la file d'attente)</button>
+  <div class="hint">Le cadre pointillé = zone d'overlay 960×540. Les alertes sont plein écran dans ce cadre — dans OBS, mets la source à la taille de ton canvas.</div>
+</div>
+
+<div id="stage-frame">
+  <div id="alert-root">
+    <div id="alert-dim"></div>
+    <div id="alert-stars"></div>
+    <div id="nova-flash"></div>
+    <div id="nova-ring-1"></div>
+    <div id="nova-ring-2"></div>
+    <div id="alert-card"></div>
+  </div>
+</div>
+
+<script src="NOVAAlert.js"></script>
+<script>
+  window.dispatchEvent(new CustomEvent('onWidgetLoad', { detail: { fieldData: {
+    alertDuration: 8, queueMax: 20, shakeEnabled: true,
+    dimEnabled: true, dimOpacity: 35, particleIntensity: 100, glowIntensity: 100, centerScale: 100,
+    cardBgColor: '#1c1108', cardBgOpacity: 85, textColor: '#fdeee0', fontName: 'Space Grotesk',
+    alertColorMode: 'auto', alertMonoColor: '#ffb877',
+    enable_follow: true, enable_sub: true, enable_bits: true, enable_don: true, enable_raid: true, enable_host: true,
+    label_follow: 'NOUVEAU FOLLOW', label_sub: 'NOUVEL ABONNÉ', label_resub: 'RÉABONNEMENT',
+    label_gift: 'ABONNEMENT OFFERT', label_bits: 'BITS REÇUS', label_don: 'NOUVEAU DON',
+    label_raid: 'RAID', label_host: 'HOST'
+  } } }));
+
+  // Rejoue exactement le contrat réel de StreamElements pour les events.
+  function testAlert(listener, event) {
+    window.dispatchEvent(new CustomEvent('onEventReceived', { detail: { listener, event } }));
+  }
+
+  function testSpam() {
+    testAlert('follower-latest', { name: 'Rafale1' });
+    setTimeout(() => testAlert('cheer-latest', { name: 'Rafale2', amount: 100 }), 200);
+    setTimeout(() => testAlert('raid-latest', { name: 'Rafale3', amount: 10 }), 400);
+    setTimeout(() => testAlert('subscriber-latest', { name: 'Rafale4', amount: 1 }), 600);
+  }
+</script>
+
+</body>
+</html>

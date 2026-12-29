@@ -1,0 +1,250 @@
+/* ══════════════════════════════════════════════════════
+   🌌 NOVA Cam — Constellation Camera Overlay | CSS
+   ══════════════════════════════════════════════════════ */
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+
+html, body {
+  background: transparent;
+  overflow: hidden;
+  width: 100%;
+  height: 100%;
+  font-family: var(--font, 'Space Grotesk'), 'Segoe UI', sans-serif;
+}
+
+:root {
+  --cw: 640px;
+  --ch: 360px;
+  --line-color: #4d6fa8;
+  --line-opacity: 0.6;
+  --star-size: 7px;
+  --star-glow: 12px;
+  --star-color: #8ec8ff;
+  --radius: 10px;
+  --ev: #8ec8ff;
+  --nametag-op: 0.85;
+  --frame-thick: 16px;
+  --frame-bg: #05070f;
+  --frame-bg-opacity: 0.9;
+}
+
+/* Taille fixe en pixels, réglée via le format choisi dans SE — donne à la
+   source OBS EXACTEMENT ces mêmes dimensions (propriétés Largeur/Hauteur
+   de la source, pas juste sa taille affichée à l'écran) pour un rendu
+   stable, peu importe comment OBS gère le remplissage automatique. */
+#cam-root { position: relative; width: var(--cw); height: var(--ch); }
+
+#cam {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  border-radius: var(--radius);
+  overflow: hidden;
+}
+
+/* ── Étoiles ambiantes (discrètes, ne gênent pas le visage) ── */
+#bg-stars-cam { position: absolute; inset: 0; z-index: 2; pointer-events: none; }
+.cam-star {
+  position: absolute;
+  border-radius: 50%;
+  background: #ffffff;
+  opacity: 0.5;
+  animation: cam-twinkle 4s ease-in-out infinite;
+}
+@keyframes cam-twinkle {
+  0%, 100% { opacity: 0.1; transform: scale(0.7); }
+  50%      { opacity: 0.8; transform: scale(1.1); }
+}
+
+/* ── Cadre épais (masque le contour de la caméra) ──
+   border opaque (pas juste une ligne fine) : ce qui est dessous — ta vraie
+   source webcam, empilée en dessous dans OBS — est recouvert sur toute
+   l'épaisseur du cadre. Le trait lumineux fin vient se poser par-dessus,
+   collé au bord intérieur, pour garder l'esthétique "fil de constellation". */
+#cam-border {
+  position: absolute;
+  inset: 0;
+  z-index: 5;
+  border-radius: var(--radius);
+  border-style: solid;
+  border-width: var(--frame-thick);
+  border-color: color-mix(in srgb, var(--frame-bg) calc(var(--frame-bg-opacity) * 100%), transparent);
+  box-shadow:
+    inset 0 0 0 1.5px color-mix(in srgb, var(--line-color) calc(var(--line-opacity) * 100%), transparent),
+    inset 0 0 24px rgba(0, 0, 0, 0.35);
+  pointer-events: none;
+  transition: border-color 400ms ease, box-shadow 400ms ease;
+}
+#cam.alerting #cam-border {
+  box-shadow:
+    inset 0 0 0 2px var(--ev),
+    inset 0 0 30px color-mix(in srgb, var(--ev) 35%, transparent),
+    0 0 26px var(--ev);
+}
+
+/* ── Coins étoiles ── */
+#cam-corners { position: absolute; inset: 0; z-index: 6; pointer-events: none; }
+.node { position: absolute; width: 22px; height: 22px; }
+.node.tl { top: 8px; left: 8px; }
+.node.tr { top: 8px; right: 8px; }
+.node.bl { bottom: 8px; left: 8px; }
+.node.br { bottom: 8px; right: 8px; }
+
+.node::before {
+  content: '';
+  position: absolute;
+  width: 14px;
+  height: 14px;
+  border: 1.5px solid color-mix(in srgb, var(--line-color) 70%, transparent);
+}
+.node.tl::before { top: 0; left: 0; border-right: none; border-bottom: none; }
+.node.tr::before { top: 0; right: 0; border-left: none; border-bottom: none; }
+.node.bl::before { bottom: 0; left: 0; border-right: none; border-top: none; }
+.node.br::before { bottom: 0; right: 0; border-left: none; border-top: none; }
+
+.node .star {
+  position: absolute;
+  width: var(--star-size);
+  height: var(--star-size);
+  border-radius: 50%;
+  background: var(--star-color);
+  box-shadow: 0 0 var(--star-glow) var(--star-color);
+  transition: box-shadow 300ms ease, background 300ms ease, transform 300ms ease;
+}
+.node.tl .star { top: -3px; left: -3px; }
+.node.tr .star { top: -3px; right: -3px; }
+.node.bl .star { bottom: -3px; left: -3px; }
+.node.br .star { bottom: -3px; right: -3px; }
+
+#cam.alerting .node .star {
+  background: var(--ev);
+  box-shadow: 0 0 calc(var(--star-glow) * 2) var(--ev);
+  transform: scale(1.5);
+}
+
+/* Étincelles jaillissant des coins à chaque réaction Pack-NOVA */
+.corner-spark {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 3px;
+  height: 3px;
+  border-radius: 50%;
+  animation: corner-spark-fly 750ms ease-out forwards;
+}
+@keyframes corner-spark-fly {
+  0%   { opacity: 1; transform: translate(-50%, -50%) scale(1); }
+  100% { opacity: 0; transform: translate(calc(-50% + var(--sx)), calc(-50% + var(--sy))) scale(0.3); }
+}
+
+/* ── Live badge ── */
+#live-badge {
+  position: absolute;
+  top: 10px;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 7;
+  display: none;
+  align-items: center;
+  gap: 5px;
+  background: rgba(8, 11, 22, 0.92);
+  border: 1px solid color-mix(in srgb, var(--line-color) 60%, transparent);
+  border-radius: 20px;
+  padding: 3px 10px 3px 8px;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  color: #d7e2ff;
+}
+#live-badge.show { display: inline-flex; }
+#live-dot {
+  width: 6px; height: 6px; border-radius: 50%;
+  background: #ff5d5d;
+  box-shadow: 0 0 6px #ff5d5d;
+  animation: cam-pulse 1.6s ease-in-out infinite;
+}
+@keyframes cam-pulse { 0%, 100% { opacity: 1; } 50% { opacity: 0.35; } }
+
+/* ── Nametag ── */
+#cam-nametag {
+  position: absolute;
+  bottom: 10px;
+  left: 10px;
+  z-index: 7;
+  display: none;
+  background: rgba(8, 11, 22, 0.9);
+  border-left: 2px solid var(--star-color);
+  border-radius: 3px;
+  padding: 4px 10px;
+  font-size: 12px;
+  font-weight: 700;
+  color: #e4ebff;
+  opacity: var(--nametag-op);
+}
+#cam-nametag.show { display: block; }
+#cam-nametag.pos-tr { left: auto; right: 10px; border-left: none; border-right: 2px solid var(--star-color); }
+#cam-nametag.pos-bl { }
+#cam-nametag.pos-br { left: auto; right: 10px; bottom: 10px; border-left: none; border-right: 2px solid var(--star-color); }
+
+/* ── Flash radial (alerte) ── */
+#nova-flash {
+  position: absolute; inset: 0; z-index: 4; pointer-events: none;
+  background: radial-gradient(circle at 50% 50%, var(--ev), transparent 70%);
+  opacity: 0;
+}
+#nova-flash.on { animation: nova-flash-anim var(--ev-dur, 1.1s) ease-out forwards; }
+@keyframes nova-flash-anim {
+  0%   { opacity: 0; }
+  12%  { opacity: 0.55; }
+  100% { opacity: 0; }
+}
+
+/* ── Anneau de choc (alerte) ── */
+#nova-ring {
+  position: absolute; z-index: 4; pointer-events: none;
+  top: 50%; left: 50%;
+  width: 20px; height: 20px;
+  border-radius: 50%;
+  border: 2px solid var(--ev);
+  transform: translate(-50%, -50%) scale(0);
+  opacity: 0;
+}
+#nova-ring.on { animation: nova-ring-anim var(--ev-dur, 1.1s) cubic-bezier(.2,.7,.3,1) forwards; }
+@keyframes nova-ring-anim {
+  0%   { transform: translate(-50%, -50%) scale(0);   opacity: 0.9; }
+  100% { transform: translate(-50%, -50%) scale(18);  opacity: 0; }
+}
+
+/* ── Label événement ── */
+#event-label {
+  position: absolute;
+  z-index: 8;
+  right: 10px;
+  bottom: 10px;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 1px;
+  background: rgba(8, 11, 22, 0.92);
+  border-right: 3px solid var(--ev);
+  border-radius: 4px;
+  padding: 6px 12px;
+  opacity: 0;
+  transform: translateY(6px);
+  pointer-events: none;
+  transition: opacity 350ms ease, transform 350ms ease;
+}
+#event-label.on { opacity: 1; transform: translateY(0); }
+#event-label .ev-kind {
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  color: var(--ev);
+  text-transform: uppercase;
+}
+#event-label .ev-name {
+  font-size: 14px;
+  font-weight: 700;
+  color: #f2f5ff;
+  text-shadow: 0 1px 3px rgba(0, 0, 0, 0.8);
+}

@@ -1,0 +1,305 @@
+{
+  "widgetName": {
+    "type": "hidden",
+    "value": "🌌 NOVA — Constellation Chat"
+  },
+
+  "chatWidth": {
+    "type": "slider",
+    "label": "Largeur du widget (px)",
+    "value": 380,
+    "min": 260,
+    "max": 700,
+    "step": 10,
+    "group": "📐 Mise en page"
+  },
+  "maxMessages": {
+    "type": "number",
+    "label": "Max messages affichés",
+    "value": 9,
+    "min": 4,
+    "max": 20,
+    "step": 1,
+    "group": "📐 Mise en page"
+  },
+  "msgSpacing": {
+    "type": "slider",
+    "label": "Espacement entre messages (px)",
+    "value": 10,
+    "min": 0,
+    "max": 30,
+    "step": 1,
+    "group": "📐 Mise en page"
+  },
+  "gutterWidth": {
+    "type": "slider",
+    "label": "Largeur de la colonne étoiles (px)",
+    "value": 34,
+    "min": 20,
+    "max": 60,
+    "step": 2,
+    "group": "📐 Mise en page"
+  },
+  "chatSide": {
+    "type": "dropdown",
+    "label": "Sens du fil de constellation",
+    "value": "left",
+    "options": { "left": "Étoiles à gauche", "right": "Étoiles à droite" },
+    "group": "📐 Mise en page"
+  },
+  "growthDirection": {
+    "type": "dropdown",
+    "label": "Sens d'apparition des messages",
+    "value": "up",
+    "options": {
+      "up": "Nouveaux en bas (poussent vers le haut)",
+      "down": "Nouveaux en haut (poussent vers le bas)"
+    },
+    "group": "📐 Mise en page"
+  },
+
+  "starSize": {
+    "type": "slider",
+    "label": "Taille de base des étoiles (px)",
+    "value": 9,
+    "min": 4,
+    "max": 20,
+    "step": 1,
+    "group": "⭐ Étoiles"
+  },
+  "starGlow": {
+    "type": "slider",
+    "label": "Intensité du glow (px)",
+    "value": 14,
+    "min": 0,
+    "max": 30,
+    "step": 1,
+    "group": "⭐ Étoiles"
+  },
+  "starColorMode": {
+    "type": "dropdown",
+    "label": "Couleur des étoiles",
+    "value": "perUser",
+    "options": { "perUser": "Couleur Twitch du viewer", "mono": "Couleur unique" },
+    "group": "⭐ Étoiles"
+  },
+  "starMonoColor": {
+    "type": "colorpicker",
+    "label": "Couleur unique (si activée ci-dessus)",
+    "value": "#8ec8ff",
+    "group": "⭐ Étoiles"
+  },
+  "badgeBoost": {
+    "type": "checkbox",
+    "label": "Étoiles plus grandes/pulsantes selon le rang (mod/vip/broadcaster)",
+    "value": true,
+    "group": "⭐ Étoiles"
+  },
+
+  "lineColor": {
+    "type": "colorpicker",
+    "label": "Couleur du fil",
+    "value": "#4d6fa8",
+    "group": "🔗 Fil de constellation"
+  },
+  "lineOpacity": {
+    "type": "slider",
+    "label": "Opacité du fil (%)",
+    "value": 45,
+    "min": 0,
+    "max": 100,
+    "step": 5,
+    "group": "🔗 Fil de constellation"
+  },
+  "lineWidth": {
+    "type": "slider",
+    "label": "Épaisseur du fil (px)",
+    "value": 2,
+    "min": 1,
+    "max": 4,
+    "step": 1,
+    "group": "🔗 Fil de constellation"
+  },
+
+  "bgEnabled": {
+    "type": "checkbox",
+    "label": "Afficher le fond ciel nocturne (désactive pour superposer directement sur ton gameplay/webcam)",
+    "value": false,
+    "group": "🌌 Ciel de fond"
+  },
+  "skyColorTop": {
+    "type": "colorpicker",
+    "label": "Ciel — couleur haut",
+    "value": "#05070f",
+    "group": "🌌 Ciel de fond"
+  },
+  "skyColorBottom": {
+    "type": "colorpicker",
+    "label": "Ciel — couleur bas",
+    "value": "#0c1230",
+    "group": "🌌 Ciel de fond"
+  },
+  "bgStarDensity": {
+    "type": "slider",
+    "label": "Nombre d'étoiles décoratives",
+    "value": 35,
+    "min": 0,
+    "max": 80,
+    "step": 5,
+    "group": "🌌 Ciel de fond"
+  },
+  "bgStarTwinkle": {
+    "type": "checkbox",
+    "label": "Scintillement des étoiles de fond",
+    "value": true,
+    "group": "🌌 Ciel de fond"
+  },
+
+  "msgScrimOpacity": {
+    "type": "slider",
+    "label": "Voile derrière chaque message (0 = juste le cadre, transparent)",
+    "value": 25,
+    "min": 0,
+    "max": 60,
+    "step": 5,
+    "group": "🖼️ Cadre (si fond désactivé)"
+  },
+  "msgScrimBlur": {
+    "type": "slider",
+    "label": "Flou du contenu derrière le texte (px)",
+    "value": 6,
+    "min": 0,
+    "max": 12,
+    "step": 1,
+    "group": "🖼️ Cadre (si fond désactivé)"
+  },
+
+  "mentionAliases": {
+    "type": "text",
+    "label": "Pseudos surveillés (séparés par virgule)",
+    "value": "Maintainer,Demo",
+    "group": "💬 Mention"
+  },
+  "mentionHighlightEnabled": {
+    "type": "checkbox",
+    "label": "Faire briller le message qui te mentionne",
+    "value": true,
+    "group": "💬 Mention"
+  },
+  "mentionColor": {
+    "type": "colorpicker",
+    "label": "Couleur du flash de mention",
+    "value": "#ffe9a8",
+    "group": "💬 Mention"
+  },
+
+  "fontName": {
+    "type": "googleFont",
+    "label": "Police",
+    "value": "Space Grotesk",
+    "group": "🔤 Typographie"
+  },
+  "fontSize": {
+    "type": "slider",
+    "label": "Taille du texte (px)",
+    "value": 14,
+    "min": 10,
+    "max": 24,
+    "step": 1,
+    "group": "🔤 Typographie"
+  },
+  "usernameFontSize": {
+    "type": "slider",
+    "label": "Taille du pseudo (px)",
+    "value": 13,
+    "min": 8,
+    "max": 20,
+    "step": 1,
+    "group": "🔤 Typographie"
+  },
+  "textColor": {
+    "type": "colorpicker",
+    "label": "Couleur du texte",
+    "value": "#d7e2ff",
+    "group": "🔤 Typographie"
+  },
+
+  "animInDuration": {
+    "type": "slider",
+    "label": "Durée d'apparition (ms)",
+    "value": 420,
+    "min": 150,
+    "max": 900,
+    "step": 10,
+    "group": "🎬 Timing"
+  },
+  "msgLifetime": {
+    "type": "slider",
+    "label": "Durée de vie d'un message (sec, 0=infini)",
+    "value": 26,
+    "min": 0,
+    "max": 120,
+    "step": 2,
+    "group": "🎬 Timing"
+  },
+
+  "hideBots": {
+    "type": "checkbox",
+    "label": "Masquer les bots connus",
+    "value": true,
+    "group": "⚙️ Filtres"
+  },
+  "hideCommands": {
+    "type": "checkbox",
+    "label": "Masquer les commandes (!cmd)",
+    "value": false,
+    "group": "⚙️ Filtres"
+  },
+  "minMessageLength": {
+    "type": "number",
+    "label": "Longueur minimale du message",
+    "value": 1,
+    "min": 1,
+    "max": 20,
+    "step": 1,
+    "group": "⚙️ Filtres"
+  },
+  "showTimestamp": {
+    "type": "checkbox",
+    "label": "Afficher l'heure",
+    "value": false,
+    "group": "⚙️ Filtres"
+  },
+  "showBadges": {
+    "type": "checkbox",
+    "label": "Afficher les badges",
+    "value": true,
+    "group": "⚙️ Filtres"
+  },
+
+  "alertsEnabled": {
+    "type": "checkbox",
+    "label": "Réagir aux événements (follow/sub/bits/don/raid/host) — Pack-NOVA",
+    "value": true,
+    "group": "🎇 Pack-NOVA"
+  },
+  "showAlertBubble": {
+    "type": "checkbox",
+    "label": "Afficher une bulle d'annonce dans le fil (sinon juste le pulse lumineux)",
+    "value": true,
+    "group": "🎇 Pack-NOVA"
+  },
+  "alertColorMode": {
+    "type": "dropdown",
+    "label": "Couleur des réactions",
+    "value": "auto",
+    "options": { "auto": "Automatique (par type d'événement)", "mono": "Couleur unique" },
+    "group": "🎇 Pack-NOVA"
+  },
+  "alertMonoColor": {
+    "type": "colorpicker",
+    "label": "Couleur unique (si activée ci-dessus)",
+    "value": "#ffb877",
+    "group": "🎇 Pack-NOVA"
+  }
+}

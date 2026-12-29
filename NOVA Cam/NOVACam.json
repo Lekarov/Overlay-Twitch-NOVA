@@ -1,0 +1,198 @@
+{
+  "widgetName": {
+    "type": "hidden",
+    "value": "🌌 NOVA Cam — Constellation Camera"
+  },
+
+  "camFormat": {
+    "type": "dropdown",
+    "label": "Format de la caméra",
+    "value": "16:9",
+    "options": { "16:9": "16:9 (640×360)", "1:1": "Carré (480×480)", "9:16": "Vertical (270×480)", "custom": "Personnalisé" },
+    "group": "📐 Format"
+  },
+  "camWidth": {
+    "type": "number",
+    "label": "Largeur personnalisée (px, si \"Personnalisé\" ci-dessus)",
+    "value": 640,
+    "min": 100,
+    "max": 1920,
+    "step": 10,
+    "group": "📐 Format"
+  },
+  "camHeight": {
+    "type": "number",
+    "label": "Hauteur personnalisée (px, si \"Personnalisé\" ci-dessus)",
+    "value": 360,
+    "min": 100,
+    "max": 1920,
+    "step": 10,
+    "group": "📐 Format"
+  },
+
+  "cornerRadius": {
+    "type": "slider",
+    "label": "Arrondi des coins (px)",
+    "value": 10,
+    "min": 0,
+    "max": 30,
+    "step": 1,
+    "group": "🖼️ Cadre"
+  },
+  "frameThickness": {
+    "type": "slider",
+    "label": "Épaisseur du cadre (px) — augmente pour masquer le contour de la caméra",
+    "value": 16,
+    "min": 0,
+    "max": 60,
+    "step": 2,
+    "group": "🖼️ Cadre"
+  },
+  "frameBgColor": {
+    "type": "colorpicker",
+    "label": "Couleur du cadre (fond)",
+    "value": "#05070f",
+    "group": "🖼️ Cadre"
+  },
+  "frameBgOpacity": {
+    "type": "slider",
+    "label": "Opacité du cadre (%, 100 = masque complètement le contour)",
+    "value": 90,
+    "min": 0,
+    "max": 100,
+    "step": 5,
+    "group": "🖼️ Cadre"
+  },
+  "lineColor": {
+    "type": "colorpicker",
+    "label": "Couleur du fil lumineux",
+    "value": "#4d6fa8",
+    "group": "🖼️ Cadre"
+  },
+  "lineOpacity": {
+    "type": "slider",
+    "label": "Opacité du fil lumineux (%)",
+    "value": 60,
+    "min": 10,
+    "max": 100,
+    "step": 5,
+    "group": "🖼️ Cadre"
+  },
+  "starColor": {
+    "type": "colorpicker",
+    "label": "Couleur des étoiles-coins",
+    "value": "#8ec8ff",
+    "group": "🖼️ Cadre"
+  },
+  "starSize": {
+    "type": "slider",
+    "label": "Taille des étoiles-coins (px)",
+    "value": 7,
+    "min": 3,
+    "max": 14,
+    "step": 1,
+    "group": "🖼️ Cadre"
+  },
+  "starGlow": {
+    "type": "slider",
+    "label": "Glow des étoiles-coins (px)",
+    "value": 12,
+    "min": 0,
+    "max": 24,
+    "step": 1,
+    "group": "🖼️ Cadre"
+  },
+
+  "showAmbientStars": {
+    "type": "checkbox",
+    "label": "Étoiles ambiantes scintillantes",
+    "value": true,
+    "group": "🌌 Ambiance"
+  },
+  "starDensity": {
+    "type": "slider",
+    "label": "Densité des étoiles ambiantes",
+    "value": 18,
+    "min": 0,
+    "max": 50,
+    "step": 2,
+    "group": "🌌 Ambiance"
+  },
+
+  "showLiveBadge": {
+    "type": "checkbox",
+    "label": "Afficher le badge LIVE",
+    "value": true,
+    "group": "🏷️ Badge & Pseudo"
+  },
+  "showNametag": {
+    "type": "checkbox",
+    "label": "Afficher le pseudo",
+    "value": true,
+    "group": "🏷️ Badge & Pseudo"
+  },
+  "channelName": {
+    "type": "text",
+    "label": "Pseudo affiché",
+    "value": "Maintainer",
+    "group": "🏷️ Badge & Pseudo"
+  },
+  "nametagPos": {
+    "type": "dropdown",
+    "label": "Position du pseudo",
+    "value": "bl",
+    "options": { "bl": "Bas gauche", "br": "Bas droite", "tl": "Haut gauche", "tr": "Haut droite" },
+    "group": "🏷️ Badge & Pseudo"
+  },
+  "nametagOpacity": {
+    "type": "slider",
+    "label": "Opacité du pseudo (%)",
+    "value": 85,
+    "min": 30,
+    "max": 100,
+    "step": 5,
+    "group": "🏷️ Badge & Pseudo"
+  },
+
+  "fontName": {
+    "type": "googleFont",
+    "label": "Police",
+    "value": "Space Grotesk",
+    "group": "🔤 Typographie"
+  },
+
+  "alertsEnabled": {
+    "type": "checkbox",
+    "label": "Activer les alertes (follow/sub/bits/don/raid)",
+    "value": true,
+    "group": "🎇 Alertes"
+  },
+  "alertColorMode": {
+    "type": "dropdown",
+    "label": "Couleur des alertes",
+    "value": "auto",
+    "options": { "auto": "Automatique (par type d'événement)", "mono": "Couleur unique" },
+    "group": "🎇 Alertes"
+  },
+  "alertMonoColor": {
+    "type": "colorpicker",
+    "label": "Couleur unique (si activée ci-dessus)",
+    "value": "#ffb877",
+    "group": "🎇 Alertes"
+  },
+  "alertIntensity": {
+    "type": "slider",
+    "label": "Durée de l'effet (%)",
+    "value": 100,
+    "min": 50,
+    "max": 200,
+    "step": 10,
+    "group": "🎇 Alertes"
+  },
+  "showEventLabel": {
+    "type": "checkbox",
+    "label": "Afficher le texte de l'événement",
+    "value": true,
+    "group": "🎇 Alertes"
+  }
+}

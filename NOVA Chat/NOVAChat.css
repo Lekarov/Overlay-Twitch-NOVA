@@ -1,0 +1,304 @@
+/* ══════════════════════════════════════════════════════
+   🌌 NOVA — Constellation Chat | CSS
+   ══════════════════════════════════════════════════════ */
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+
+html, body {
+  background: transparent;
+  overflow: hidden;
+  width: 100%;
+  height: 100%;
+  font-family: var(--font, 'Space Grotesk'), 'Segoe UI', sans-serif;
+}
+
+/* La source OBS ne scrolle pas — elle affiche juste les WxH pixels configurés
+   depuis le coin haut-gauche. En ancrant le widget en bas du body (par défaut,
+   mode "up"), si le contenu dépasse la hauteur disponible, ce sont les vieux
+   messages qui débordent hors-cadre — jamais le message le plus récent, qui
+   reste toujours affiché en entier. Mode "down" (growthDirection) : même
+   principe mais inversé, ancré en haut, nouveaux messages en haut. */
+body { display: flex; align-items: flex-end; }
+body.grow-down { align-items: flex-start; }
+body.grow-down #chat-list { flex-direction: column-reverse; }
+
+:root {
+  --width: 380px;
+  --gutter: 34px;
+  --spacing: 10px;
+  --font-size: 14px;
+  --uname-size: 12.5px;
+  --text: #d7e2ff;
+  --star-size: 9px;
+  --star-glow: 14px;
+  --star-mono: #8ec8ff;
+  --line-color: #4d6fa8;
+  --line-opacity: 0.45;
+  --line-width: 2px;
+  --sky-top: #05070f;
+  --sky-bottom: #0c1230;
+  --anim-in: 420ms;
+  --shooting-color: #ffe9a8;
+  --scrim-opacity: 0.25;
+  --scrim-blur: 6px;
+  --ev: #8ec8ff;
+}
+
+#widget-root {
+  position: relative;
+  width: var(--width);
+  flex-shrink: 0;
+  padding: 0;
+}
+
+/* ── Fond ciel étoilé ─────────────────────────── */
+#sky {
+  position: absolute;
+  inset: 0;
+  border-radius: 14px;
+  background: linear-gradient(160deg, var(--sky-top), var(--sky-bottom));
+  overflow: hidden;
+  z-index: 0;
+  box-shadow: inset 0 0 40px rgba(0, 0, 0, 0.4);
+}
+
+#bg-stars { position: absolute; inset: 0; }
+
+.bg-star {
+  position: absolute;
+  border-radius: 50%;
+  background: #ffffff;
+  opacity: 0.5;
+  animation: twinkle 3.5s ease-in-out infinite;
+}
+
+@keyframes twinkle {
+  0%, 100% { opacity: 0.15; transform: scale(0.8); }
+  50%      { opacity: 0.9;  transform: scale(1.15); }
+}
+
+/* ── Fil de constellation (ligne continue dans la gouttière) ── */
+#chat-list {
+  position: relative;
+  z-index: 1;
+  list-style: none;
+  padding: 14px 14px 14px 0;
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing);
+}
+
+#chat-list::before {
+  content: '';
+  position: absolute;
+  left: calc(var(--gutter) / 2 - var(--line-width) / 2);
+  top: 22px;
+  bottom: 22px;
+  width: var(--line-width);
+  background: linear-gradient(to bottom,
+    transparent,
+    color-mix(in srgb, var(--line-color) calc(var(--line-opacity) * 100%), transparent) 10%,
+    color-mix(in srgb, var(--line-color) calc(var(--line-opacity) * 100%), transparent) 90%,
+    transparent
+  );
+  filter: drop-shadow(0 0 3px rgba(0, 0, 0, 0.55));
+}
+
+body.chat-right #chat-list::before { left: auto; right: calc(var(--gutter) / 2 - var(--line-width) / 2); }
+
+/* Flash du fil entier quand un message de rang élevé arrive (broadcaster/mod/vip) */
+#chat-list.rank-flash::before { animation: threadFlash 700ms ease-out; }
+@keyframes threadFlash {
+  0%   { filter: drop-shadow(0 0 3px rgba(0, 0, 0, 0.55)); }
+  30%  { filter: drop-shadow(0 0 3px rgba(0, 0, 0, 0.55)) brightness(2.6) drop-shadow(0 0 8px var(--rank-flash-color, #fff)); }
+  100% { filter: drop-shadow(0 0 3px rgba(0, 0, 0, 0.55)); }
+}
+
+/* ── Message ──────────────────────────────────── */
+.msg {
+  display: flex;
+  align-items: flex-start;
+  gap: 4px;
+  opacity: 0;
+  transform: translateX(-8px);
+  transition: opacity var(--anim-in) cubic-bezier(.2,.8,.2,1),
+              transform var(--anim-in) cubic-bezier(.2,.8,.2,1);
+}
+.msg.visible { opacity: 1; transform: translateX(0); }
+.msg.leaving { opacity: 0; transform: translateX(6px) scale(0.97); transition: opacity 450ms ease, transform 450ms ease; }
+.msg.leaving .star { box-shadow: none; }
+
+body.chat-right .msg { flex-direction: row-reverse; }
+body.chat-right .msg.leaving { transform: translateX(-6px) scale(0.97); }
+body.chat-right .msg:not(.visible) { transform: translateX(8px); }
+
+/* Node = colonne étoile */
+.node {
+  width: var(--gutter);
+  flex-shrink: 0;
+  display: flex;
+  justify-content: center;
+  padding-top: 4px;
+}
+
+.star {
+  width: var(--star-size);
+  height: var(--star-size);
+  border-radius: 50%;
+  background: var(--uc, var(--star-mono));
+  box-shadow: 0 0 var(--star-glow) var(--uc, var(--star-mono)),
+              0 0 calc(var(--star-glow) * 2) color-mix(in srgb, var(--uc, var(--star-mono)) 50%, transparent);
+  transform: scale(0);
+  animation: ignite var(--anim-in) cubic-bezier(.3,1.6,.4,1) forwards;
+}
+
+@keyframes ignite {
+  0%   { transform: scale(0); }
+  55%  { transform: scale(1.6); }
+  100% { transform: scale(1); }
+}
+
+.star.boosted { width: calc(var(--star-size) * var(--boost, 1.5)); height: calc(var(--star-size) * var(--boost, 1.5)); }
+.star.pulse { animation: ignite var(--anim-in) cubic-bezier(.3,1.6,.4,1) forwards, pulse 1.8s ease-in-out 0.5s infinite; }
+@keyframes pulse {
+  0%, 100% { filter: brightness(1); }
+  50%      { filter: brightness(1.5); }
+}
+
+/* Contenu texte */
+.content { flex: 1; min-width: 0; }
+body.chat-right .content { text-align: right; }
+
+.msg-header {
+  display: flex;
+  align-items: baseline;
+  gap: 5px;
+  flex-wrap: wrap;
+}
+body.chat-right .msg-header { justify-content: flex-end; }
+
+.msg-badges { display: inline-flex; gap: 2px; }
+.msg-badges img { width: 14px; height: 14px; vertical-align: middle; }
+
+.msg-username {
+  font-weight: 700;
+  font-size: var(--uname-size);
+  color: var(--uc, var(--star-mono));
+  text-shadow: 0 1px 2px rgba(0, 0, 0, 0.85),
+               0 0 8px color-mix(in srgb, var(--uc, var(--star-mono)) 60%, transparent);
+}
+
+.msg-timestamp {
+  font-size: calc(var(--uname-size) - 2px);
+  color: rgba(215, 226, 255, 0.55);
+  text-shadow: 0 1px 2px rgba(0, 0, 0, 0.85);
+}
+
+.msg-body {
+  font-size: var(--font-size);
+  color: var(--text);
+  line-height: 1.35;
+  overflow-wrap: anywhere;
+  word-break: break-word;
+  margin-top: 1px;
+  text-shadow: 0 1px 2px rgba(0, 0, 0, 0.85), 0 1px 6px rgba(0, 0, 0, 0.5);
+}
+
+.msg-body img {
+  height: 1.6em;
+  width: auto;
+  vertical-align: middle;
+  margin: 0 1px;
+}
+
+/* ── Mode "cadre" — quand le ciel de fond est désactivé ──
+   Chaque message porte son propre repère visuel discret (léger voile
+   flouté + fine ligne d'accent), pour rester lisible et pro par-dessus
+   n'importe quel contenu (gameplay, webcam...) sans faire de gros pavé. */
+body.no-bg .content {
+  padding: 3px 9px 4px 10px;
+  border-radius: 4px;
+  border-left: 2px solid var(--uc, var(--star-mono));
+  background: rgba(5, 8, 18, var(--scrim-opacity));
+  backdrop-filter: blur(var(--scrim-blur));
+  -webkit-backdrop-filter: blur(var(--scrim-blur));
+}
+body.no-bg.chat-right .content { border-left: none; border-right: 2px solid var(--uc, var(--star-mono)); }
+body.no-bg .star { box-shadow: 0 0 var(--star-glow) var(--uc, var(--star-mono)); }
+
+.msg-body .mention {
+  color: var(--mention-color);
+  font-weight: 700;
+}
+
+/* ── Message mentionné ─────────────────────────── */
+.msg.mentioned .content {
+  border-radius: 4px;
+  animation: mentionFlash 2600ms ease-out;
+}
+.msg.mentioned .star {
+  animation: ignite var(--anim-in) cubic-bezier(.3,1.6,.4,1) forwards, mentionStarGlow 2600ms ease-out;
+}
+
+@keyframes mentionFlash {
+  0%   { box-shadow: 0 0 0 0 transparent;                 background-color: transparent; }
+  12%  { box-shadow: 0 0 22px 6px var(--mention-color);    background-color: color-mix(in srgb, var(--mention-color) 22%, transparent); }
+  100% { box-shadow: 0 0 0 0 transparent;                 background-color: transparent; }
+}
+
+@keyframes mentionStarGlow {
+  0%   { filter: brightness(1); }
+  12%  { filter: brightness(2.2) drop-shadow(0 0 10px var(--mention-color)); }
+  100% { filter: brightness(1); }
+}
+
+/* ── Pack-NOVA : réaction aux événements (follow/sub/bits/don/raid/host) ──
+   Toute la fenêtre du chat pulse dans la couleur de l'event — même signal
+   que NOVA Cam et NOVA Alert reçoivent au même instant (StreamElements
+   diffuse le même onEventReceived à tous les widgets de l'overlay). */
+#widget-root::after {
+  content: '';
+  position: absolute;
+  inset: -3px;
+  z-index: 2;
+  border-radius: 16px;
+  box-shadow: 0 0 0 0 transparent;
+  pointer-events: none;
+  opacity: 0;
+}
+#widget-root.nova-pulse::after {
+  animation: novaChatPulse var(--pulse-dur, 1.3s) ease-out forwards;
+}
+@keyframes novaChatPulse {
+  0%   { opacity: 0; box-shadow: 0 0 0 0 transparent; }
+  10%  { opacity: 1; box-shadow: 0 0 0 2px var(--ev), 0 0 26px 4px color-mix(in srgb, var(--ev) 55%, transparent); }
+  100% { opacity: 0; box-shadow: 0 0 0 2px transparent, 0 0 40px 8px transparent; }
+}
+
+/* Bulle système — annonce un event Pack-NOVA au milieu du fil de messages */
+.sys-msg {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
+}
+body.chat-right .sys-msg { flex-direction: row; justify-content: center; }
+.sys-msg .node { display: none; }
+.sys-msg .content { flex: 0 1 auto; text-align: center; }
+.sys-msg .sys-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 5px 12px;
+  border-radius: 20px;
+  background: color-mix(in srgb, #05070f 78%, transparent);
+  border: 1px solid var(--ev);
+  box-shadow: 0 0 16px color-mix(in srgb, var(--ev) 55%, transparent), inset 0 0 10px rgba(0, 0, 0, 0.4);
+  font-size: calc(var(--font-size) - 1px);
+  font-weight: 700;
+  color: var(--ev);
+  text-shadow: 0 0 8px color-mix(in srgb, var(--ev) 60%, transparent);
+  white-space: nowrap;
+}
+.sys-msg .sys-name { color: var(--text); font-weight: 700; }
+.sys-msg .sys-icon { font-size: 1.05em; line-height: 1; }
